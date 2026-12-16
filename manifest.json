@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS刷新时间助手 V2.1",
+  "version": "2.1.0",
+  "description": "侧边栏常驻BOSS刷新助手：分钟大字高亮、自动跑图路线规划、提前10分钟预警与推迟节点推算",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "打开BOSS刷新助手侧边栏"
+  }
+}

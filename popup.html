@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOSS刷新时间助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="title">⚔️ BOSS刷新助手</h1>
+        <span class="date-badge" id="currentDateBadge">26/12/02</span>
+      </div>
+      <div class="header-right">
+        <div class="total-kills-box">
+          今日总击杀: <strong id="totalKillsCount">0</strong>
+        </div>
+        <button id="copyReportBtn" class="btn btn-secondary btn-sm" title="复制记事本格式战报">
+          📋 复制战报
+        </button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <main id="bossListContainer" class="boss-list"></main>
+
+    <footer class="footer">
+      <div class="add-boss-group">
+        <input
+          type="text"
+          id="newBossInput"
+          class="input-text"
+          placeholder="输入新怪物名称..."
+          maxlength="12"
+        />
+        <button id="addBossBtn" class="btn btn-primary">+ 添加怪物</button>
+      </div>
+      <button id="resetAllBtn" class="btn btn-danger-outline" title="清空所有当前倒计时">
+        🔄 重置计时
+      </button>
+    </footer>
+
+    <div id="confirmModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <h3 id="modalTitle" class="modal-title">确认操作</h3>
+        <p id="modalMessage" class="modal-desc">确定要执行此操作吗？</p>
+        <div class="modal-actions">
+          <button id="modalCancelBtn" class="btn btn-secondary">取消</button>
+          <button id="modalConfirmBtn" class="btn btn-danger">确认</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

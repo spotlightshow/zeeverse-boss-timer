@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOSS刷新助手</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="top-left">
+        <span class="date-tag" id="dateBadge">26/12/03</span>
+        <span class="clock-now" id="liveClock">12:00:00</span>
+      </div>
+      <div class="top-right">
+        <span class="stat-pill">总击杀 <b id="totalKills">0</b></span>
+        <button id="sortToggleBtn" class="btn-mini" title="切换排序方式">⇅ 按刷新顺序</button>
+        <button id="copyBtn" class="btn-mini" title="复制记事本格式战报">📋 复制</button>
+      </div>
+    </header>
+
+    <!-- 自动跑图路线规划栏 -->
+    <section class="route-bar" id="routeBar">
+      <div class="route-title">🗺️ 下小时跑图顺序（按刷新分钟先后）</div>
+      <div class="route-flow" id="routeFlow">
+        <span class="route-empty">暂无计时中的怪物</span>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 极简怪物列表 -->
+    <main id="bossList" class="boss-list"></main>
+
+    <footer class="bottombar">
+      <input type="text" id="newBossInput" placeholder="新怪物名..." maxlength="10" />
+      <button id="addBtn" class="btn-add">+ 添加</button>
+      <button id="resetBtn" class="btn-reset" title="清空所有计时">重置</button>
+    </footer>
+
+    <!-- 二次确认浮层 -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-box">
+        <div class="modal-title" id="modalTitle">确认</div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-btns">
+          <button id="modalCancel" class="btn-mini">取消</button>
+          <button id="modalOk" class="btn-danger">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
